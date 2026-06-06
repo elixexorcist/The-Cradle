@@ -555,7 +555,23 @@ code {
   border-radius: var(--radius);
 }
 
-/* Filter bar */
+/* Filter panel */
+
+.filter-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.filter-results {
+  padding: 0 1rem 1rem;
+}
+
+.filter-results .entry-list li:last-child {
+  border-bottom: none;
+}
 
 .sr-only {
   position: absolute;
@@ -570,11 +586,8 @@ code {
 }
 
 .filter-bar {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 1rem;
-  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .filter-search {
@@ -719,6 +732,11 @@ code {
 
 .filter-no-results[hidden] {
   display: none;
+}
+
+.filter-empty-state {
+  text-align: left;
+  font-style: normal;
 }
 
 .filter-entry[hidden] {

@@ -13,50 +13,61 @@ layout: default
   {% if page.collection_key %}
   {% assign entries = site[page.collection_key] | sort: 'title' %}
 
-  {% if entries.size == 0 %}
-  <p class="empty-state">No entries yet. Add a Markdown file to <code>_{{ page.collection_key }}/</code> using the template in <code>_templates/</code>.</p>
-
-  {% elsif page.filter_set %}
+  {% if page.filter_set %}
   {% assign filter_config = site.data.filters[page.filter_set] %}
-  {% include filter-bar.html config=filter_config entries=entries %}
+  <div class="filter-panel">
+    {% include filter-bar.html config=filter_config entries=entries %}
 
-  <ul class="entry-list filterable-list" data-filter-list>
-    {% for entry in entries %}
-    {% assign rarity_rank = 0 %}
-    {% case entry.rarity %}
-      {% when 'common' %}{% assign rarity_rank = 1 %}
-      {% when 'uncommon' %}{% assign rarity_rank = 2 %}
-      {% when 'rare' %}{% assign rarity_rank = 3 %}
-      {% when 'very rare' %}{% assign rarity_rank = 4 %}
-      {% when 'legendary' %}{% assign rarity_rank = 5 %}
-      {% when 'artifact' %}{% assign rarity_rank = 6 %}
-    {% endcase %}
-    <li
-      class="filter-entry"
-      data-sort-title="{{ entry.title | downcase }}"
-      data-order="{{ entry.order | default: 9999 }}"
-      data-rarity-rank="{{ rarity_rank }}"
-      data-class-name="{{ entry.class | downcase | default: '' }}"
-      {% for filter in filter_config.filters %}
-      data-{{ filter.field }}="{{ entry[filter.field] | slugify | default: 'uncategorized' }}"
-      {% endfor %}
-      data-search-text="{{ entry.title | downcase }} {{ entry.summary | downcase }} {{ entry.class | downcase }} {{ entry.tags | join: ' ' | downcase }}"
-    >
-      <a href="{{ entry.url | relative_url }}">{{ entry.title }}</a>
-      {% if entry.summary %}
-      <span class="entry-summary">{{ entry.summary }}</span>
+    <div class="filter-results">
+      <ul class="entry-list filterable-list" data-filter-list>
+        {% for entry in entries %}
+        {% assign rarity_rank = 0 %}
+        {% case entry.rarity %}
+          {% when 'common' %}{% assign rarity_rank = 1 %}
+          {% when 'uncommon' %}{% assign rarity_rank = 2 %}
+          {% when 'rare' %}{% assign rarity_rank = 3 %}
+          {% when 'very rare' %}{% assign rarity_rank = 4 %}
+          {% when 'legendary' %}{% assign rarity_rank = 5 %}
+          {% when 'artifact' %}{% assign rarity_rank = 6 %}
+        {% endcase %}
+        <li
+          class="filter-entry"
+          data-sort-title="{{ entry.title | downcase }}"
+          data-order="{{ entry.order | default: 9999 }}"
+          data-rarity-rank="{{ rarity_rank }}"
+          data-class-name="{{ entry.class | downcase | default: '' }}"
+          {% for filter in filter_config.filters %}
+          data-{{ filter.field }}="{{ entry[filter.field] | slugify | default: 'uncategorized' }}"
+          {% endfor %}
+          data-search-text="{{ entry.title | downcase }} {{ entry.summary | downcase }} {{ entry.class | downcase }} {{ entry.tags | join: ' ' | downcase }}"
+        >
+          <a href="{{ entry.url | relative_url }}">{{ entry.title }}</a>
+          {% if entry.summary %}
+          <span class="entry-summary">{{ entry.summary }}</span>
+          {% endif %}
+          {% if page.filter_set == 'lore' and entry.category %}
+          <span class="entry-badge">{{ entry.category | replace: '-', ' ' }}</span>
+          {% elsif page.filter_set == 'items' and entry.type %}
+          <span class="entry-badge">{{ entry.type | capitalize }}{% if entry.rarity %} · {{ entry.rarity | capitalize }}{% endif %}</span>
+          {% elsif page.filter_set == 'subclasses' and entry.class %}
+          <span class="entry-badge">{{ entry.class }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% if entries.size == 0 %}
+      <p class="filter-no-results filter-empty-state" data-filter-no-results>
+        No entries yet. Add a Markdown file to <code>_{{ page.collection_key }}/</code> using the template in <code>_templates/</code>.
+      </p>
+      {% else %}
+      <p class="filter-no-results" data-filter-no-results hidden>No entries match your filters.</p>
       {% endif %}
-      {% if page.filter_set == 'lore' and entry.category %}
-      <span class="entry-badge">{{ entry.category | replace: '-', ' ' }}</span>
-      {% elsif page.filter_set == 'items' and entry.type %}
-      <span class="entry-badge">{{ entry.type | capitalize }}{% if entry.rarity %} · {{ entry.rarity | capitalize }}{% endif %}</span>
-      {% elsif page.filter_set == 'subclasses' and entry.class %}
-      <span class="entry-badge">{{ entry.class }}</span>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="filter-no-results" data-filter-no-results hidden>No entries match your filters.</p>
+    </div>
+  </div>
+
+  {% elsif entries.size == 0 %}
+  <p class="empty-state">No entries yet. Add a Markdown file to <code>_{{ page.collection_key }}/</code> using the template in <code>_templates/</code>.</p>
 
   {% elsif page.group_by %}
   {% assign groups = entries | group_by: page.group_by %}
