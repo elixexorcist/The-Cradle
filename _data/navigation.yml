@@ -1,0 +1,42 @@
+sections:
+  - title: Lore
+    url: /lore/
+    collection: lore
+    description: World history, geography, factions, and campaign lore.
+  - title: Items
+    url: /items/
+    collection: items
+    description: Homebrew magic items, weapons, armor, and equipment.
+  - title: Classes
+    url: /classes/
+    collection: classes
+    description: Homebrew player character classes.
+  - title: Subclasses
+    url: /subclasses/
+    collection: subclasses
+    description: Homebrew subclasses and archetypes.
+
+lore_categories:
+  - history
+  - geography
+  - factions
+  - characters
+  - events
+  - locations
+  - other
+
+item_types:
+  - weapon
+  - armor
+  - wondrous
+  - consumable
+  - tool
+  - other
+
+item_rarities:
+  - common
+  - uncommon
+  - rare
+  - very rare
+  - legendary
+  - artifact

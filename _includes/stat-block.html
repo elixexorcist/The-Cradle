@@ -1,0 +1,11 @@
+{% comment %}
+  Optional reusable stat block for inline use in Markdown via {% include stat-block.html title="Feature Name" %}
+{% endcomment %}
+<div class="stat-block inline-block">
+  {% if include.title %}
+  <h3 class="stat-block-title">{{ include.title }}</h3>
+  {% endif %}
+  <div class="stat-block-body">
+    {{ include.content | markdownify }}
+  </div>
+</div>

@@ -1,0 +1,37 @@
+---
+layout: default
+---
+
+<article class="wiki-page homebrew-page">
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      {% if page.content_type == 'item' %}
+      <a href="{{ '/items/' | relative_url }}">Items</a>
+      {% elsif page.content_type == 'class' %}
+      <a href="{{ '/classes/' | relative_url }}">Classes</a>
+      {% elsif page.content_type == 'subclass' %}
+      <a href="{{ '/classes/' | relative_url }}">Classes</a>
+      {% if page.class_slug %}
+      <span aria-hidden="true"> / </span>
+      <a href="{{ '/classes/' | append: page.class_slug | append: '/' | relative_url }}">{{ page.class }}</a>
+      {% endif %}
+      {% endif %}
+    </nav>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}
+    <p class="page-summary">{{ page.summary }}</p>
+    {% endif %}
+  </header>
+
+  {% if page.content_type == 'item' %}
+  {% include homebrew-meta-item.html %}
+  {% elsif page.content_type == 'class' %}
+  {% include homebrew-meta-class.html %}
+  {% elsif page.content_type == 'subclass' %}
+  {% include homebrew-meta-subclass.html %}
+  {% endif %}
+
+  <div class="page-body prose">
+    {{ content }}
+  </div>
+</article>

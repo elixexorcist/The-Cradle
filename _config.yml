@@ -1,0 +1,59 @@
+title: The Cradle
+description: Westmarch campaign wiki — lore, homebrew rules, and reference for players.
+url: "" # Set to https://<username>.github.io when using a user/org site
+baseurl: "/The-Cradle" # Change to "" if this repo is named <username>.github.io
+
+# Discord link — update when ready
+discord_url: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+permalink: pretty
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - _templates
+
+collections:
+  lore:
+    output: true
+    permalink: /lore/:name/
+  items:
+    output: true
+    permalink: /items/:name/
+  classes:
+    output: true
+    permalink: /classes/:name/
+  subclasses:
+    output: true
+    permalink: /subclasses/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: lore
+    values:
+      layout: lore
+  - scope:
+      path: ""
+      type: items
+    values:
+      layout: homebrew
+      content_type: item
+  - scope:
+      path: ""
+      type: classes
+    values:
+      layout: homebrew
+      content_type: class
+  - scope:
+      path: ""
+      type: subclasses
+    values:
+      layout: homebrew
+      content_type: subclass

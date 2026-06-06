@@ -1,0 +1,32 @@
+<dl class="homebrew-meta stat-block">
+  {% if page.class %}
+  <div class="meta-row">
+    <dt>Class</dt>
+    <dd>
+      {% if page.class_slug %}
+      <a href="{{ '/classes/' | append: page.class_slug | append: '/' | relative_url }}">{{ page.class }}</a>
+      {% else %}
+      {{ page.class }}
+      {% endif %}
+    </dd>
+  </div>
+  {% endif %}
+  {% if page.subclass_level %}
+  <div class="meta-row">
+    <dt>Granted at Level</dt>
+    <dd>{{ page.subclass_level }}</dd>
+  </div>
+  {% endif %}
+  {% if page.tags.size > 0 %}
+  <div class="meta-row">
+    <dt>Tags</dt>
+    <dd>
+      <ul class="tag-list inline">
+        {% for tag in page.tags %}
+        <li class="tag">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    </dd>
+  </div>
+  {% endif %}
+</dl>

@@ -1,0 +1,32 @@
+<dl class="homebrew-meta stat-block">
+  {% if page.type %}
+  <div class="meta-row">
+    <dt>Type</dt>
+    <dd>{{ page.type | capitalize }}</dd>
+  </div>
+  {% endif %}
+  {% if page.rarity %}
+  <div class="meta-row">
+    <dt>Rarity</dt>
+    <dd class="rarity rarity-{{ page.rarity | slugify }}">{{ page.rarity | capitalize }}</dd>
+  </div>
+  {% endif %}
+  {% if page.attunement != nil %}
+  <div class="meta-row">
+    <dt>Attunement</dt>
+    <dd>{% if page.attunement %}Required{% else %}None{% endif %}</dd>
+  </div>
+  {% endif %}
+  {% if page.tags.size > 0 %}
+  <div class="meta-row">
+    <dt>Tags</dt>
+    <dd>
+      <ul class="tag-list inline">
+        {% for tag in page.tags %}
+        <li class="tag">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    </dd>
+  </div>
+  {% endif %}
+</dl>

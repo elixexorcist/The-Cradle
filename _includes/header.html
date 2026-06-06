@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="header-nav" aria-label="Main">
+      {% for section in site.data.navigation.sections %}
+      <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
+      {% endfor %}
+    </nav>
+    {% if site.discord_url != "" %}
+    <a class="btn btn-discord btn-sm" href="{{ site.discord_url }}" target="_blank" rel="noopener">Discord</a>
+    {% endif %}
+  </div>
+</header>

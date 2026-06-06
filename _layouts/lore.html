@@ -1,0 +1,30 @@
+---
+layout: default
+---
+
+<article class="wiki-page lore-page">
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/lore/' | relative_url }}">Lore</a>
+      {% if page.category %}
+      <span aria-hidden="true"> / </span>
+      <span>{{ page.category | capitalize }}</span>
+      {% endif %}
+    </nav>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}
+    <p class="page-summary">{{ page.summary }}</p>
+    {% endif %}
+    {% if page.tags.size > 0 %}
+    <ul class="tag-list">
+      {% for tag in page.tags %}
+      <li class="tag">{{ tag }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  <div class="page-body prose">
+    {{ content }}
+  </div>
+</article>

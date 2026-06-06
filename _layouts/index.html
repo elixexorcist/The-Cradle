@@ -1,0 +1,50 @@
+---
+layout: default
+---
+
+<article class="wiki-page index-page">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+    <p class="page-summary">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if page.collection_key %}
+  {% assign entries = site[page.collection_key] | sort: 'title' %}
+
+  {% if entries.size == 0 %}
+  <p class="empty-state">No entries yet. Add a Markdown file to <code>_{{ page.collection_key }}/</code> using the template in <code>_templates/</code>.</p>
+  {% elsif page.group_by %}
+  {% assign groups = entries | group_by: page.group_by %}
+  {% for group in groups %}
+  <section class="index-group">
+    <h2>{{ group.name | default: 'Uncategorized' | capitalize }}</h2>
+    <ul class="entry-list">
+      {% for entry in group.items %}
+      <li>
+        <a href="{{ entry.url | relative_url }}">{{ entry.title }}</a>
+        {% if entry.summary %}
+        <span class="entry-summary">{{ entry.summary }}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  {% else %}
+  <ul class="entry-list">
+    {% for entry in entries %}
+    <li>
+      <a href="{{ entry.url | relative_url }}">{{ entry.title }}</a>
+      {% if entry.summary %}
+      <span class="entry-summary">{{ entry.summary }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endif %}
+
+  {{ content }}
+</article>

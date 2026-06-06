@@ -1,0 +1,42 @@
+<aside class="sidebar" aria-label="Section navigation">
+  {% assign current_collection = nil %}
+  {% if page.collection %}
+    {% assign current_collection = page.collection %}
+  {% elsif page.collection_key %}
+    {% assign current_collection = page.collection_key %}
+  {% endif %}
+
+  {% if current_collection %}
+  {% assign sidebar_section = nil %}
+  {% for section in site.data.navigation.sections %}
+    {% if section.collection == current_collection %}
+      {% assign sidebar_section = section %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+  {% if sidebar_section %}
+  <h2 class="sidebar-title">{{ sidebar_section.title }}</h2>
+  {% assign entries = site[current_collection] | sort: 'title' %}
+  <ul class="sidebar-list">
+    {% for entry in entries %}
+    <li{% if page.url == entry.url %} class="active"{% endif %}>
+      <a href="{{ entry.url | relative_url }}">{{ entry.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if entries.size == 0 %}
+  <p class="sidebar-empty">No entries yet.</p>
+  {% endif %}
+  {% endif %}
+  {% else %}
+  <h2 class="sidebar-title">Sections</h2>
+  <ul class="sidebar-list">
+    {% for section in site.data.navigation.sections %}
+    <li>
+      <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</aside>

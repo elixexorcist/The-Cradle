@@ -1,0 +1,45 @@
+<dl class="homebrew-meta stat-block">
+  {% if page.hit_die %}
+  <div class="meta-row">
+    <dt>Hit Die</dt>
+    <dd>{{ page.hit_die }}</dd>
+  </div>
+  {% endif %}
+  {% if page.primary_ability %}
+  <div class="meta-row">
+    <dt>Primary Ability</dt>
+    <dd>{{ page.primary_ability }}</dd>
+  </div>
+  {% endif %}
+  {% if page.saving_throws %}
+  <div class="meta-row">
+    <dt>Saving Throws</dt>
+    <dd>{{ page.saving_throws | join: ', ' }}</dd>
+  </div>
+  {% endif %}
+  {% if page.tags.size > 0 %}
+  <div class="meta-row">
+    <dt>Tags</dt>
+    <dd>
+      <ul class="tag-list inline">
+        {% for tag in page.tags %}
+        <li class="tag">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    </dd>
+  </div>
+  {% endif %}
+</dl>
+
+{% assign class_slug = page.path | split: '/' | last | split: '.' | first %}
+{% assign subclasses = site.subclasses | where: 'class_slug', class_slug %}
+{% if subclasses.size > 0 %}
+<section class="related-subclasses">
+  <h2>Subclasses</h2>
+  <ul class="entry-list compact">
+    {% for sub in subclasses %}
+    <li><a href="{{ sub.url | relative_url }}">{{ sub.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
