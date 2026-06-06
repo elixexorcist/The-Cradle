@@ -1,0 +1,101 @@
+lore:
+  search: true
+  search_fields:
+    - title
+    - summary
+    - tags
+  sort:
+    default: title-asc
+    options:
+      - value: title-asc
+        label: Name (A–Z)
+      - value: title-desc
+        label: Name (Z–A)
+      - value: order-asc
+        label: Manual order
+  filters:
+    - field: category
+      label: Category
+      options:
+        - value: npc
+          label: NPC
+        - value: character
+          label: Character
+        - value: event
+          label: Event
+        - value: location
+          label: Location
+        - value: object
+          label: Object
+        - value: faction
+          label: Faction
+
+items:
+  search: true
+  search_fields:
+    - title
+    - summary
+    - tags
+  sort:
+    default: title-asc
+    options:
+      - value: title-asc
+        label: Name (A–Z)
+      - value: title-desc
+        label: Name (Z–A)
+      - value: rarity-asc
+        label: Rarity (low → high)
+      - value: rarity-desc
+        label: Rarity (high → low)
+  filters:
+    - field: type
+      label: Type
+      options:
+        - value: weapon
+          label: Weapon
+        - value: armor
+          label: Armor
+        - value: wondrous
+          label: Wondrous
+        - value: consumable
+          label: Consumable
+        - value: tool
+          label: Tool
+        - value: other
+          label: Other
+    - field: rarity
+      label: Rarity
+      options:
+        - value: common
+          label: Common
+        - value: uncommon
+          label: Uncommon
+        - value: rare
+          label: Rare
+        - value: very-rare
+          label: Very Rare
+        - value: legendary
+          label: Legendary
+        - value: artifact
+          label: Artifact
+
+subclasses:
+  search: true
+  search_fields:
+    - title
+    - summary
+    - class
+    - tags
+  sort:
+    default: title-asc
+    options:
+      - value: title-asc
+        label: Name (A–Z)
+      - value: title-desc
+        label: Name (Z–A)
+      - value: class-asc
+        label: Class (A–Z)
+  filters:
+    - field: class
+      label: Class
+      dynamic: true

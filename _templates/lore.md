@@ -3,10 +3,10 @@
 # Filename becomes the URL: /lore/your-page-name/
 
 title: ""
-category: history  # history | geography | factions | characters | events | locations | other
+category: npc  # npc | character | event | location | object | faction
 tags: []
 summary: ""
-order: 0  # optional; lower numbers sort first within a category
+order: 0  # optional; lower numbers sort first when using "Manual order"
 ---
 
 <!-- Write lore content in Markdown below -->

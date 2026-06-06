@@ -1,0 +1,72 @@
+{% assign config = include.config %}
+{% assign entries = include.entries %}
+
+<div class="filter-bar" data-filter-bar>
+  {% if config.search %}
+  <div class="filter-search">
+    <label class="sr-only" for="filter-search-input">Search</label>
+    <input
+      type="search"
+      id="filter-search-input"
+      class="filter-search-input"
+      placeholder="Search…"
+      autocomplete="off"
+      data-filter-search
+    >
+  </div>
+  {% endif %}
+
+  <div class="filter-controls">
+    {% for filter in config.filters %}
+    <fieldset class="filter-group" data-filter-group="{{ filter.field }}">
+      <legend class="filter-group-label">{{ filter.label }}</legend>
+      <div class="filter-pills">
+        {% if filter.dynamic %}
+          {% assign values = entries | map: filter.field | uniq | sort_natural %}
+          {% for value in values %}
+          {% unless value == blank %}
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter-field="{{ filter.field }}"
+            data-filter-value="{{ value | slugify }}"
+            aria-pressed="false"
+          >{{ value }}</button>
+          {% endunless %}
+          {% endfor %}
+        {% else %}
+          {% for option in filter.options %}
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter-field="{{ filter.field }}"
+            data-filter-value="{{ option.value }}"
+            aria-pressed="false"
+          >{{ option.label }}</button>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </fieldset>
+    {% endfor %}
+
+    {% if config.sort %}
+    <div class="filter-sort">
+      <label class="filter-sort-label" for="filter-sort-select">Sort</label>
+      <select id="filter-sort-select" class="filter-sort-select" data-filter-sort>
+        {% for option in config.sort.options %}
+        <option value="{{ option.value }}"{% if option.value == config.sort.default %} selected{% endif %}>
+          {{ option.label }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="filter-actions">
+    <p class="filter-count" aria-live="polite">
+      <span data-filter-count>{{ entries.size }}</span> of {{ entries.size }} entries
+    </p>
+    <button type="button" class="filter-clear" data-filter-clear hidden>Clear filters</button>
+  </div>
+</div>

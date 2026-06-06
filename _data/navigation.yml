@@ -17,13 +17,12 @@ sections:
     description: Homebrew subclasses and archetypes.
 
 lore_categories:
-  - history
-  - geography
-  - factions
-  - characters
-  - events
-  - locations
-  - other
+  - npc
+  - character
+  - event
+  - location
+  - object
+  - faction
 
 item_types:
   - weapon

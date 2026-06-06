@@ -3,6 +3,6 @@ layout: index
 title: Items
 description: Homebrew magic items, weapons, armor, and equipment.
 collection_key: items
-group_by: type
+filter_set: items
 permalink: /items/
 ---
