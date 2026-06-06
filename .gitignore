@@ -5,3 +5,5 @@ _site/
 vendor/
 .bundle/
 *.gem
+tools/page-creator/node_modules/
+tools/page-creator/dist/
